@@ -3,3 +3,4 @@ dist/
 .commandcode/settings.local.json
 secrets/
 .env*
+coverage/

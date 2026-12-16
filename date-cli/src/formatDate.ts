@@ -9,7 +9,8 @@ export function parseDate(input: string): Date {
   const year = Number(match[1]);
   const month = Number(match[2]);
   const day = Number(match[3]);
-  const date = new Date(year, month - 1, day);
+  const date = new Date(2000, 0, 1);
+  date.setFullYear(year, month - 1, day);
 
   if (
     date.getFullYear() !== year ||

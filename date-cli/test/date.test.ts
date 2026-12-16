@@ -24,6 +24,27 @@ describe('formatDate', () => {
     expect(formatDate('2026-11-03')).toBe('2026年11月3日(火)');
   });
 
+  it('西暦 0〜99 年の日付を正しく整形する', () => {
+    expect(formatDate('0096-02-29')).toBe('96年2月29日(水)');
+    expect(formatDate('0050-01-01')).toBe('50年1月1日(土)');
+    expect(formatDate('0000-02-29')).toBe('0年2月29日(火)');
+  });
+
+  it('西暦 0〜99 年の iso 形式で 4 桁ゼロ埋めする', () => {
+    expect(formatDate('0096-02-29', 'iso')).toBe('0096-02-29');
+    expect(formatDate('0050-01-01', 'iso')).toBe('0050-01-01');
+    expect(formatDate('0000-01-01', 'iso')).toBe('0000-01-01');
+  });
+
+  it.each(['0099-02-29', '0050-02-29', '0096-02-30', '0000-02-30'])(
+    '西暦 0〜99 年の不正な日付 %j を統一メッセージで拒否する',
+    (input) => {
+      expect(() => formatDate(input)).toThrow(
+        `日付は YYYY-MM-DD形式で指定してください: ${input}`,
+      );
+    },
+  );
+
   it.each(['2026-13-01', '2026-02-30', '', '2026/11/03'])(
     '不正な入力 %j を統一メッセージで拒否する',
     (input) => {
@@ -56,6 +77,21 @@ describe('CLI', () => {
     const log = vi.spyOn(console, 'log').mockImplementation(() => {});
     createProgram().parse(['node', 'jpdate', '2026-11-03', '--format', 'iso']);
     expect(log).toHaveBeenCalledWith('2026-11-03');
+  });
+
+  it('西暦 0〜99 年の日付を標準出力に出す', () => {
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    createProgram().parse(['node', 'jpdate', '0096-02-29']);
+    expect(log).toHaveBeenCalledWith('96年2月29日(水)');
+  });
+
+  it('低年数の不正日付では標準エラーと終了コード 1 を設定する', () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    createProgram().parse(['node', 'jpdate', '0099-02-29']);
+    expect(error).toHaveBeenCalledWith(
+      expect.stringContaining('YYYY-MM-DD形式で指定してください'),
+    );
+    expect(process.exitCode).toBe(1);
   });
 
   it.each(['2026-13-01', '2026-02-30', '', '2026/11/03'])(
