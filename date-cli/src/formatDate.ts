@@ -3,7 +3,7 @@ const WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'] as const;
 export function parseDate(input: string): Date {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(input);
   if (!match) {
-    throw new Error(`日付は YYYY-MM-DD 形式で指定してください: ${input}`);
+    throw new Error(`日付は YYYY-MM-DD形式で指定してください: ${input}`);
   }
 
   const year = Number(match[1]);
@@ -16,7 +16,7 @@ export function parseDate(input: string): Date {
     date.getMonth() !== month - 1 ||
     date.getDate() !== day
   ) {
-    throw new Error(`存在しない日付です: ${input}`);
+    throw new Error(`日付は YYYY-MM-DD形式で指定してください: ${input}`);
   }
 
   return date;

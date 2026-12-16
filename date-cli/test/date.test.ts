@@ -24,15 +24,14 @@ describe('formatDate', () => {
     expect(formatDate('2026-11-03')).toBe('2026年11月3日(火)');
   });
 
-  it('存在しない日付を拒否する', () => {
-    expect(() => formatDate('2026-02-30')).toThrow('存在しない日付です: 2026-02-30');
-  });
-
-  it('形式違いの入力を拒否する', () => {
-    expect(() => formatDate('2026/11/03')).toThrow(
-      '日付は YYYY-MM-DD 形式で指定してください: 2026/11/03',
-    );
-  });
+  it.each(['2026-13-01', '2026-02-30', '', '2026/11/03'])(
+    '不正な入力 %j を統一メッセージで拒否する',
+    (input) => {
+      expect(() => formatDate(input)).toThrow(
+        `日付は YYYY-MM-DD形式で指定してください: ${input}`,
+      );
+    },
+  );
 });
 
 describe('CLI', () => {
@@ -59,10 +58,15 @@ describe('CLI', () => {
     expect(log).toHaveBeenCalledWith('2026-11-03');
   });
 
-  it('不正な日付ではエラーを出して終了コード 1 を設定する', () => {
-    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
-    createProgram().parse(['node', 'jpdate', '2026-13-01']);
-    expect(error).toHaveBeenCalledWith('存在しない日付です: 2026-13-01');
-    expect(process.exitCode).toBe(1);
-  });
+  it.each(['2026-13-01', '2026-02-30', '', '2026/11/03'])(
+    '不正な日付 %j では統一メッセージを標準エラーに出して終了コード 1 を設定する',
+    (input) => {
+      const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+      createProgram().parse(['node', 'jpdate', input]);
+      expect(error).toHaveBeenCalledWith(
+        expect.stringContaining('YYYY-MM-DD形式で指定してください'),
+      );
+      expect(process.exitCode).toBe(1);
+    },
+  );
 });
