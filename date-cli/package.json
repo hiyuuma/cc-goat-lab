@@ -1,0 +1,20 @@
+{
+  "name": "date-cli",
+  "version": "1.0.0",
+  "type": "module",
+  "bin": {
+    "jpdate": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "commander": "^14.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.17"
+  }
+}

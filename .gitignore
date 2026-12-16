@@ -1,1 +1,3 @@
+node_modules/
+dist/
 .commandcode/settings.local.json
