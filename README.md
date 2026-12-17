@@ -15,7 +15,7 @@ Command Code GOATプランのハンズオン学習リポジトリです。
 - [x] Lab 4: パーミッションと権限ルール
 - [x] Lab 5: プランモードと /goal
 - [x] Lab 6: メモリ（AGENTS.md）
-- [ ] Lab 7: Taste
+- [x] Lab 7: Taste
 - [ ] Lab 8: セッション・巻き戻し・worktree
 - [ ] Lab 9: スキル
 - [ ] Lab 10: サブエージェント
