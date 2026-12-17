@@ -11,9 +11,10 @@ export function createProgram(): Command {
         .choices(['jp', 'iso'])
         .default('jp'),
     )
-    .action((date: string, options: { format: DateFormat }) => {
+    .option('-w, --weekday-only', '曜日のみを日本語で出力する')
+    .action((date: string, options: { format: DateFormat; weekdayOnly: boolean }) => {
       try {
-        console.log(formatDate(date, options.format));
+        console.log(formatDate(date, options.format, options.weekdayOnly));
       } catch (error) {
         console.error(error instanceof Error ? error.message : String(error));
         process.exitCode = 1;

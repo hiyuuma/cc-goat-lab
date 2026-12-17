@@ -36,7 +36,18 @@ export function formatIsoDate(date: Date): string {
   return `${year}-${month}-${day}`;
 }
 
-export function formatDate(input: string, format: DateFormat = 'jp'): string {
+export function formatJapaneseWeekday(date: Date): string {
+  return WEEKDAYS[date.getDay()];
+}
+
+export function formatDate(
+  input: string,
+  format: DateFormat = 'jp',
+  weekdayOnly = false,
+): string {
   const date = parseDate(input);
+  if (weekdayOnly) {
+    return formatJapaneseWeekday(date);
+  }
   return format === 'iso' ? formatIsoDate(date) : formatJapaneseDate(date);
 }

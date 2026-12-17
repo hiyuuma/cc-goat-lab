@@ -20,6 +20,12 @@ describe('formatDate', () => {
     expect(formatDate('2026-01-05', 'iso')).toBe('2026-01-05');
   });
 
+  it('weekday-only では曜日のみを日本語で返す', () => {
+    expect(formatDate('2026-11-03', 'jp', true)).toBe('火');
+    expect(formatDate('2026-01-01', 'iso', true)).toBe('木');
+    expect(formatDate('0096-02-29', 'jp', true)).toBe('水');
+  });
+
   it('format 未指定時は日本語形式にする', () => {
     expect(formatDate('2026-11-03')).toBe('2026年11月3日(火)');
   });
@@ -77,6 +83,24 @@ describe('CLI', () => {
     const log = vi.spyOn(console, 'log').mockImplementation(() => {});
     createProgram().parse(['node', 'jpdate', '2026-11-03', '--format', 'iso']);
     expect(log).toHaveBeenCalledWith('2026-11-03');
+  });
+
+  it('--weekday-only で曜日のみを日本語で出す', () => {
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    createProgram().parse(['node', 'jpdate', '2026-11-03', '--weekday-only']);
+    expect(log).toHaveBeenCalledWith('火');
+  });
+
+  it('-w で曜日のみを日本語で出す', () => {
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    createProgram().parse(['node', 'jpdate', '0096-02-29', '-w']);
+    expect(log).toHaveBeenCalledWith('水');
+  });
+
+  it('-w と --format iso の併用では曜日のみを出す', () => {
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    createProgram().parse(['node', 'jpdate', '2026-11-03', '--format', 'iso', '-w']);
+    expect(log).toHaveBeenCalledWith('火');
   });
 
   it('西暦 0〜99 年の日付を標準出力に出す', () => {
